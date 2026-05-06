@@ -79,7 +79,7 @@ export default function Home() {
                   <div className="relative z-10">
                     <div className="w-full h-32 rounded-2xl overflow-hidden mb-6 bg-slate-100">
                       <img 
-                        src={`https://image.pollinations.ai/prompt/${encodeURIComponent(mod.title + ' realistic 3d render')}?width=600&height=300&nologo=true&seed=${index}`} 
+                        src={`https://image.pollinations.ai/prompt/${encodeURIComponent('concept of ' + mod.description + ' clean minimalist geometric illustration vector style')}?width=600&height=300&nologo=true&seed=${mod.id}`} 
                         className="w-full h-full object-cover" 
                         alt={mod.title} 
                         loading="lazy" 

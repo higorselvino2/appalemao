@@ -142,7 +142,7 @@ export default function FlashcardsPage() {
                   
                   <div className="w-full flex-1 min-h-[140px] mb-6 rounded-2xl overflow-hidden relative shadow-sm border border-slate-100 bg-slate-100">
                     <img 
-                      src={`https://image.pollinations.ai/prompt/${encodeURIComponent(currentWord.translation + ' realistic object')}?width=400&height=400&nologo=true&seed=${currentWord.id}`} 
+                      src={`https://image.pollinations.ai/prompt/${encodeURIComponent(currentWord.word + ' ' + currentWord.translation + ' simple realistic clear illustration')}?width=400&height=400&nologo=true&seed=${currentWord.id}`} 
                       alt={currentWord.word} 
                       className="w-full h-full object-cover"
                       loading="lazy"

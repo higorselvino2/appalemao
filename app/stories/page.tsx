@@ -41,7 +41,7 @@ export default function StoriesPage() {
 
                     <div className="w-full h-40 rounded-2xl overflow-hidden mb-6 relative bg-slate-100">
                        <img 
-                         src={`https://image.pollinations.ai/prompt/${encodeURIComponent(story.title + ' scene')}?width=600&height=300&nologo=true&seed=${story.id}`} 
+                         src={`https://image.pollinations.ai/prompt/${encodeURIComponent(story.germanTitle + ' ' + story.title + ' beautiful story illustration scene')}?width=600&height=300&nologo=true&seed=${story.id}`} 
                          className="w-full h-full object-cover" 
                          alt={story.title} 
                          loading="lazy"

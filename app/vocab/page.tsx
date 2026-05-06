@@ -37,7 +37,7 @@ export default function VocabPage() {
                <div key={word.id} className="bg-white border border-slate-100 rounded-[24px] p-5 flex items-center justify-between shadow-[0_8px_30px_rgb(0,0,0,0.04)] gap-4">
                  <div className="w-16 h-16 rounded-2xl overflow-hidden flex-shrink-0 relative border border-slate-100 bg-slate-100">
                     <img 
-                      src={`https://image.pollinations.ai/prompt/${encodeURIComponent(word.translation + ' object icon')}?width=200&height=200&nologo=true&seed=${word.id}`} 
+                      src={`https://image.pollinations.ai/prompt/${encodeURIComponent(word.word + ' ' + word.translation + ' single simple realistic clear illustration')}?width=200&height=200&nologo=true&seed=${word.id}`} 
                       className="w-full h-full object-cover" 
                       alt={word.word} 
                       loading="lazy" 
