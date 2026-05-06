@@ -40,7 +40,13 @@ export default function StoriesPage() {
                     </div>
 
                     <div className="w-full h-40 rounded-2xl overflow-hidden mb-6 relative bg-slate-100">
-                       <img src={`https://image.pollinations.ai/prompt/${encodeURIComponent(story.title + ' cinematic illustration')}?width=600&height=300&nologo=true`} className="w-full h-full object-cover" alt={story.title} loading="lazy" />
+                       <img 
+                         src={`https://image.pollinations.ai/prompt/${encodeURIComponent(story.title + ' scene')}?width=600&height=300&nologo=true&seed=${story.id}`} 
+                         className="w-full h-full object-cover" 
+                         alt={story.title} 
+                         loading="lazy"
+                         onError={(e) => { e.currentTarget.src = `https://picsum.photos/seed/${story.id}/600/300`; e.currentTarget.onerror = null; }}
+                       />
                        {isUnlocked && (
                          <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent flex items-end p-4">
                             <button onClick={(e) => { e.stopPropagation(); playAudio(story.germanText); }} className="w-10 h-10 bg-pink-500 text-white rounded-full flex items-center justify-center hover:bg-pink-600 transition-colors shadow-lg flex-shrink-0 ml-auto">

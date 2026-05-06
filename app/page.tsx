@@ -78,7 +78,13 @@ export default function Home() {
                 <div className="bg-white rounded-[32px] p-6 shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-slate-100 flex flex-col justify-between relative overflow-hidden">
                   <div className="relative z-10">
                     <div className="w-full h-32 rounded-2xl overflow-hidden mb-6 bg-slate-100">
-                      <img src={`https://image.pollinations.ai/prompt/${encodeURIComponent(mod.title + ' modern minimalist illustration')}?width=600&height=300&nologo=true`} className="w-full h-full object-cover" alt={mod.title} loading="lazy" />
+                      <img 
+                        src={`https://image.pollinations.ai/prompt/${encodeURIComponent(mod.title + ' realistic 3d render')}?width=600&height=300&nologo=true&seed=${index}`} 
+                        className="w-full h-full object-cover" 
+                        alt={mod.title} 
+                        loading="lazy" 
+                        onError={(e) => { e.currentTarget.src = `https://picsum.photos/seed/${mod.id}/600/300`; e.currentTarget.onerror = null; }}
+                      />
                     </div>
                     <div className="flex justify-between items-start mb-4">
                       <span className="bg-pink-50 text-pink-500 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Módulo {index + 1}</span>

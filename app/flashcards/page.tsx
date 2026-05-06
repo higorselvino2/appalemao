@@ -142,10 +142,11 @@ export default function FlashcardsPage() {
                   
                   <div className="w-full flex-1 min-h-[140px] mb-6 rounded-2xl overflow-hidden relative shadow-sm border border-slate-100 bg-slate-100">
                     <img 
-                      src={`https://image.pollinations.ai/prompt/${encodeURIComponent(currentWord.translation + ' minimalist digital art illustration')}?width=400&height=400&nologo=true`} 
+                      src={`https://image.pollinations.ai/prompt/${encodeURIComponent(currentWord.translation + ' realistic object')}?width=400&height=400&nologo=true&seed=${currentWord.id}`} 
                       alt={currentWord.word} 
                       className="w-full h-full object-cover"
                       loading="lazy"
+                      onError={(e) => { e.currentTarget.src = `https://picsum.photos/seed/${currentWord.id}/400/400`; e.currentTarget.onerror = null; }}
                     />
                     <button 
                       onClick={(e) => { e.stopPropagation(); playAudio(currentWord.word); }} 
