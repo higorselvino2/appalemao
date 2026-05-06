@@ -77,6 +77,9 @@ export default function Home() {
                 {/* Current Module Card */}
                 <div className="bg-white rounded-[32px] p-6 shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-slate-100 flex flex-col justify-between relative overflow-hidden">
                   <div className="relative z-10">
+                    <div className="w-full h-32 rounded-2xl overflow-hidden mb-6 bg-slate-100">
+                      <img src={`https://image.pollinations.ai/prompt/${encodeURIComponent(mod.title + ' modern minimalist illustration')}?width=600&height=300&nologo=true`} className="w-full h-full object-cover" alt={mod.title} loading="lazy" />
+                    </div>
                     <div className="flex justify-between items-start mb-4">
                       <span className="bg-pink-50 text-pink-500 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Módulo {index + 1}</span>
                       <span className="text-slate-400 font-bold text-sm">{progressPercent}%</span>

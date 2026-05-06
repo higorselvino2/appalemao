@@ -39,14 +39,20 @@ export default function StoriesPage() {
                        {!isUnlocked && <Lock className="w-5 h-5 text-slate-400" />}
                     </div>
 
+                    <div className="w-full h-40 rounded-2xl overflow-hidden mb-6 relative bg-slate-100">
+                       <img src={`https://image.pollinations.ai/prompt/${encodeURIComponent(story.title + ' cinematic illustration')}?width=600&height=300&nologo=true`} className="w-full h-full object-cover" alt={story.title} loading="lazy" />
+                       {isUnlocked && (
+                         <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent flex items-end p-4">
+                            <button onClick={(e) => { e.stopPropagation(); playAudio(story.germanText); }} className="w-10 h-10 bg-pink-500 text-white rounded-full flex items-center justify-center hover:bg-pink-600 transition-colors shadow-lg flex-shrink-0 ml-auto">
+                              <Volume2 className="w-5 h-5 shrink-0" />
+                            </button>
+                         </div>
+                       )}
+                    </div>
+
                     <h2 className="text-2xl font-bold text-slate-800 mb-1">{story.germanTitle}</h2>
                     <div className="flex items-center justify-between mb-6">
                       <p className="text-pink-500 text-sm font-medium">{story.title}</p>
-                      {isUnlocked && (
-                        <button onClick={(e) => { e.stopPropagation(); playAudio(story.germanText); }} className="w-10 h-10 bg-pink-50 text-pink-500 rounded-full flex items-center justify-center hover:bg-pink-100 transition-colors shadow-sm border border-pink-100 flex-shrink-0">
-                          <Volume2 className="w-5 h-5 shrink-0" />
-                        </button>
-                      )}
                     </div>
                     
                     {isUnlocked ? (

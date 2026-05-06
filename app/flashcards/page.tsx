@@ -140,12 +140,20 @@ export default function FlashcardsPage() {
                 >
                   <span className="text-slate-400 text-[10px] font-bold uppercase tracking-widest mb-4">Como se diz isso?</span>
                   
-                  <button 
-                    onClick={(e) => { e.stopPropagation(); playAudio(currentWord.word); }} 
-                    className="w-16 h-16 bg-pink-50 text-pink-500 border border-pink-100 rounded-full flex items-center justify-center mb-8 hover:bg-pink-100 transition-colors active:scale-95 shadow-sm"
-                  >
-                    <Volume2 className="w-8 h-8 ml-1" />
-                  </button>
+                  <div className="w-full flex-1 min-h-[140px] mb-6 rounded-2xl overflow-hidden relative shadow-sm border border-slate-100 bg-slate-100">
+                    <img 
+                      src={`https://image.pollinations.ai/prompt/${encodeURIComponent(currentWord.translation + ' minimalist digital art illustration')}?width=400&height=400&nologo=true`} 
+                      alt={currentWord.word} 
+                      className="w-full h-full object-cover"
+                      loading="lazy"
+                    />
+                    <button 
+                      onClick={(e) => { e.stopPropagation(); playAudio(currentWord.word); }} 
+                      className="absolute bottom-3 right-3 w-12 h-12 bg-white/90 backdrop-blur text-pink-500 rounded-full flex items-center justify-center hover:bg-white transition-colors active:scale-95 shadow-lg border border-pink-100"
+                    >
+                      <Volume2 className="w-6 h-6 ml-0.5" />
+                    </button>
+                  </div>
 
                   <div className="text-4xl font-bold mb-4 text-slate-800 text-center">&quot;{currentWord.word}&quot;</div>
                   
